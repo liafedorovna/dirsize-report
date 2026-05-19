@@ -1,0 +1,9 @@
+[project]
+name = 'dirsize-report'
+version = '0.1.0'
+description = 'Report apparent size totals for immediate child directories.'
+authors = [{ name = 'Evan Walsh' }]
+requires-python = '>=3.10'
+
+[project.scripts]
+dirsize = 'dirsize:main'
