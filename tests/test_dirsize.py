@@ -1,4 +1,5 @@
 import io
+import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -67,6 +68,19 @@ class FormatTest(unittest.TestCase):
         text = dirsize.format_rows(rows, human=True)
         self.assertIn('src', text)
         self.assertIn('1.5 KiB', text)
+
+
+class JsonTest(unittest.TestCase):
+    def test_plain_payload(self):
+        rows = [dirsize.DirSize('src', Path('/tmp/src'), 1, 2048)]
+        payload = json.loads(dirsize.rows_to_json(rows))
+        self.assertEqual(payload[0]['bytes'], 2048)
+        self.assertNotIn('human', payload[0])
+
+    def test_human_payload(self):
+        rows = [dirsize.DirSize('src', Path('/tmp/src'), 1, 2048)]
+        payload = json.loads(dirsize.rows_to_json(rows, human=True))
+        self.assertEqual(payload[0]['human'], '2.0 KiB')
 
 
 class MainTest(unittest.TestCase):
