@@ -20,6 +20,7 @@ the immediate child directories are included.
 | --- | --- | --- |
 | `root` | path | Directory to inspect. Defaults to `.`. |
 | `--human`, `-H` | none | Show binary units such as `KiB` and `MiB`. |
+| `--json` | none | Emit a JSON array rather than a table. |
 | `--min-bytes` | integer | Hide rows whose apparent total is below this value. |
 
 `--min-bytes` must be zero or greater. Negative values are rejected by the
@@ -52,6 +53,9 @@ DIR    FILES         BYTES
 src         12      48.2 KiB
 tests        4      12.0 KiB
 ```
+
+With `--json`, each record includes `name`, `path`, `files`, and `bytes`. When
+`--human` is also present, a `human` field is added to each record.
 
 ## Measurement notes
 
